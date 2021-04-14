@@ -30,11 +30,11 @@ The outer interpreter[^1] will find the entry point into the cache and if necess
 
 ### Opcode Handlers
 
-All normal (straight-line) opcodes within the table simply end in a return statement; simply 'ld pc, lr'. The link register also performs double duty as a way of quickly determining what the original 68K program counter should be.
+All normal (straight-line) opcodes within the table simply end in a return statement; simply ```ld pc, lr```. The link register also performs double duty as a way of quickly determining what the original 68K program counter should be.
 
 All non-conditional branching opcodes within the table simply jump to the outer interpreter where the entry point is rechecked against the cache tag before continuing.
 
-All conditional branches within the table will either return (branch not-taken) or jump to the outer interpreter (branch is taken) as required.
+All conditional branches within the table will either return (branch not-taken) or jump to the outer interpreter (the branch is taken) as required.
 
 ## (Possible) PJIT Optimizations
 
@@ -52,8 +52,4 @@ If a branch or jump is guaranteed to be on the same cache page then it's possibl
 
 ### Selective Inlining
 
-Some subroutines may be no bigger than the subroutine call to them and this is certainly the case with NOP. With NOP padding, this may be even more true. A simple table of each opcode's size can be crafted which is then used to determine if inlining is possible and how much NOP padding is needed. This is more work for the outer interpretter and might not actually be beneficial -- we'll see.
-
-# Notes
-
-[^1]: In classic Forth, the outer interpreter is always constructed of statements of the inner interpreter which means that the true state of the machine never leaves of inner interpreter context; with a machine implementation of the inner interpreter, this model doesn't make sense, so the outer interpreter shall be regular ARM code as compiled by the C compiler.
+Some subroutines may be no bigger than the subroutine call to them and this is certainly the case with NOP. With NOP padding, this may be even more true. A simple table of each opcode's size can be crafted which is then used to determine if inlining is possible and how much NOP padding is needed. This is more work for the outer interpreter and might not actually be beneficial -- we'll see.
