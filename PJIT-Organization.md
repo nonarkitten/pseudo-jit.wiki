@@ -1,5 +1,3 @@
-## PJIT Organization
-
 PJIT consists of two major tables: the opcode thread cache (simply 'the cache') and the opcode literal table (simply 'the table').
 
 ### The Cache
