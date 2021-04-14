@@ -45,3 +45,7 @@ The other issue is the scaling of the cache; a 32-bit system would need a 4 bill
 Instead, a more adaptive set-associative cache was added. This breaks the available cache space into pages that correspond to some memory in the host memory -- aligned, this still leads to a trivial bitshift to translate between the two. There are no linked lists and no dynamic allocation, the cache and all structures required for it can be statically allocated. In cases where a cache miss occurs, the performance penalty for recompilation is trivial compared to a traditional JIT.
 
 This is no longer a straight Threaded JIT, hence the name Pseudo JIT (PJIT).
+
+# Notes
+
+[^1]: In classic Forth, the outer interpreter is always constructed of statements of the inner interpreter which means that the true state of the machine never leaves of inner interpreter context; with a machine implementation of the inner interpreter, this model doesn't make sense, so the outer interpreter shall be regular ARM code as compiled by the C compiler.
