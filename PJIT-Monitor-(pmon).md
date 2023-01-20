@@ -1,4 +1,3 @@
-# PJIT Monitor (pmon)
 To examine any memory location, simply enter the address in hexadecimal. Only hexadecimal input is supported. PMON can take 8, 16, 24 and 32-bit addresses as input and will zero-extend addresses short of 24-bit. All basic operations to and from memory are done in WORDS or 16-bit whole values.
 ```
 ] FC0000
