@@ -131,7 +131,3 @@ menus (`E`, `F`) and `X` to reboot.
   the memory map, [tools.md](Tools) every tool.
 * The bus-timing experiments (GreenPAK netlist, GPMC timing) are done with `tools/buffee/shotgun.py` and `tailsweep.py`; [buffee/BUS_INTERFACE.md](Bus-Interface) explains the
   interface, and the measurements are in [HISTORY.md](History).
-
-
----
-*This page is generated from [`docs/getting-started.md`](https://github.com/nonarkitten/m68k/blob/main/docs/getting-started.md); edit it there.*

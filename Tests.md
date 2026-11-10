@@ -68,7 +68,3 @@ with the board in it; most print one summary line and a `PASS`/`FAIL`.
 | `buffee_speed`, `buffee_kspeed`, `buffee_bus` | throughput by access type; guest loops on the bus vs in host DRAM; a bus-cycle generator for logic-analyser captures |
 | `buffee_shotgun` | the payload of `tools/buffee/shotgun.py`: GreenPAK and GPMC edits applied live while a read/write test runs |
 | `buffee_blitdur`, `buffee_crumbs`, `buffee_reroll` | blit duration under CPU polling; the post-mortem ring that survives a watchdog reset; which board-side piece holds per-boot state |
-
-
----
-*This page is generated from [`tests/README.md`](https://github.com/nonarkitten/m68k/blob/main/tests/README.md); edit it there.*

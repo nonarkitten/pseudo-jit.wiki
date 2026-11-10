@@ -65,7 +65,3 @@ build it on the board with gcc.
 * The L2 cache is left as U-Boot configured it (ACTLR is printed at boot); enabling it here (ACTLR bit 1) is a one-line change once confirmed.
 * The benchmarks time the program with the PMU cycle counter; the 68K Dhrystone also reads DMTIMER1_1MS (24 MHz), which `bbb_init` turns on.
 * Timings move 5-10% with code alignment: compare builds over several layouts (`tools/bbb/scan.sh`).
-
-
----
-*This page is generated from [`platform/beaglebone/README.md`](https://github.com/nonarkitten/m68k/blob/main/platform/beaglebone/README.md); edit it there.*

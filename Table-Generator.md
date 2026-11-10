@@ -74,7 +74,3 @@ model (`check/model68k.py`). `PJIT_STATS=1 tools/gen/maketables.py` prints the D
 | `tools/gen/emitters/` | the instruction emitters |
 | `tools/gen/check/` | tests: `sim.py` (Unicorn harness), `sim_test.py`, `trap_test.py`, `rox_test.py`, `dce_test.py`, `fold_test.py`, `alloc_test.py`, `known_test.py`, `sched_test.py`, `block_test.py`, `check_rules.py`, `audit.py`, `flagmeta.py`, `model68k.py`, `oracle1.c` |
 | `tools/study/` | trace-driven models and measurements ([../../docs/tools.md](Tools)) |
-
-
----
-*This page is generated from [`tools/gen/README.md`](https://github.com/nonarkitten/m68k/blob/main/tools/gen/README.md); edit it there.*

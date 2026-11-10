@@ -52,7 +52,3 @@ Each page is about one topic and starts with a summary. Pages describe how thing
 |---|---|
 | [History](History) | How the project got here: a summary, the dated log of findings and decisions, the measurement notebook |
 | [Plan](Plan) | What is still to be done, and the problems in the way |
-
-
----
-*This page is generated from [`docs/README.md`](https://github.com/nonarkitten/m68k/blob/main/docs/README.md); edit it there.*

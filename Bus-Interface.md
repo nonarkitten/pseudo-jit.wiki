@@ -52,7 +52,3 @@ That is why the runtime keeps the two worlds apart ([../design/OVERVIEW.md](How-
 `bootloader/hal/gpmc.c` (the GPMC set-up and the calibration), `bootloader/pru/main_gp4.c` (the PRU loop), `tools/buffee/gen_asn_image.py` (the GreenPAK image and what each part of
 it does), `platform/buffee/buffee.c` (the platform layer of the payload), `tests/buffee/` (the board tests), and `tools/buffee/shotgun.py` and `tailsweep.py` for experiments with
 the GreenPAK netlist and the GPMC timing.
-
-
----
-*This page is generated from [`docs/buffee/BUS_INTERFACE.md`](https://github.com/nonarkitten/m68k/blob/main/docs/buffee/BUS_INTERFACE.md); edit it there.*

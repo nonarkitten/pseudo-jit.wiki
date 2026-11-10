@@ -39,7 +39,3 @@ about 40 ms.
 > Loading, as the bootloader does it: `lzt_neon_enable()`, then `lztb_load(bundle, 0, scratch)` puts each part at its link address (the scratch buffer needs 1 MB plus 16 bytes);
 > the bss is zeroed, the data cache is cleaned and the instruction cache invalidated; VBAR is set to `0x9F600000`, where the image's vector table is the first thing in `.text`; and the
 > entry point (the image base, whose reset vector branches to `_start`) is called.
-
-
----
-*This page is generated from [`docs/buffee/BUFFEE_MAP.md`](https://github.com/nonarkitten/m68k/blob/main/docs/buffee/BUFFEE_MAP.md); edit it there.*

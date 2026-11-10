@@ -101,7 +101,3 @@ builds one image per code layout in parallel, then runs them one after the other
   (`FC=1`); Buffee targets set it for you.
 * Python scripts need the virtual environment (`make venv`); the Makefile picks `.venv/bin/python` by itself.
 * The bootloader embeds its build time, so two builds of the same source differ in a few bytes.
-
-
----
-*This page is generated from [`docs/building.md`](https://github.com/nonarkitten/m68k/blob/main/docs/building.md); edit it there.*

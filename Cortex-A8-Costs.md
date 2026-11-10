@@ -67,7 +67,3 @@ The headline figures are in the [README](https://github.com/nonarkitten/m68k/blo
 3,300 to clean 64 lines, 4,900 to invalidate the instruction cache for them), `bbb_window` (an interrupt window `cpsie; cpsid` costs 20 cycles a pass, a flag poll 3),
 `bbb_cadence` (a repeated loop takes the same number of cycles every time, within a layout; between layouts it moves by about 10%) and `bbb_wcet` (the best and worst latency of
 single instructions). They run on a BeagleBone Black or, with `make ONBUFFEE=1`, on a Buffee board ([tests/README.md](Tests)).
-
-
----
-*This page is generated from [`docs/design/CORTEX_A8.md`](https://github.com/nonarkitten/m68k/blob/main/docs/design/CORTEX_A8.md); edit it there.*

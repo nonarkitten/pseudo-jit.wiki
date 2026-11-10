@@ -105,7 +105,3 @@ The boot image (about 45 KB) that the AM335x ROM loads from the SPI flash into o
 | what the board settings (EEPROM) mean | `bootloader/inc/config.h`, [buffee/BOOT_SEQUENCE.md](Boot-Sequence) |
 | how Kickstart finds the fast RAM | `platform/buffee/buffee.c` (`buffee_install_tag`) |
 | why the bus runs at 6 clocks | [buffee/BUS_INTERFACE.md](Bus-Interface), and the entries of November 2026 in [HISTORY.md](History) |
-
-
----
-*This page is generated from [`docs/repo-map.md`](https://github.com/nonarkitten/m68k/blob/main/docs/repo-map.md); edit it there.*

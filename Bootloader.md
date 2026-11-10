@@ -52,7 +52,3 @@ GND      o o   I2C SDA                     GND      o o   TDI
 The UART is 115200 baud, 8N1, 3.3 V, no flow control. The I2C pins give direct access to the EEPROM, the PMIC and the GreenPAK, so a GreenPAK can be programmed through them with an
 Arduino or similar if its NVM ever has to be rewritten; the bootloader only ever writes the GreenPAK's RAM. The schematics and Gerber files of the board are in <https://github.com/nonarkitten/buffee>.
 The Tag-Connect cables have no "click" holes; a hair elastic around the board holds the pogo pins in place for long sessions.
-
-
----
-*This page is generated from [`bootloader/README.md`](https://github.com/nonarkitten/m68k/blob/main/bootloader/README.md); edit it there.*

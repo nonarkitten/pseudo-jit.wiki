@@ -78,7 +78,3 @@ generated tables under QEMU (`make test`); and by running his opcode test suite 
 
 PJIT emulates the 68000 only. The 68010 and later (`Bcc.L`, `LINK.L`, `RTD`, bit fields, scaled indexing, the FPU, the MMU) are not emulated, and instructions in those encodings are
 treated as illegal. Cycle-exact timing is not a goal; on the Buffee board code that runs from the Amiga's chip RAM can be paced to the speed of a 68000 ([buffee/BUS_INTERFACE.md](Bus-Interface)).
-
-
----
-*This page is generated from [`docs/design/OVERVIEW.md`](https://github.com/nonarkitten/m68k/blob/main/docs/design/OVERVIEW.md); edit it there.*

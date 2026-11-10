@@ -57,7 +57,3 @@ A very low threshold (`TIER_T=1`) forces constant movement between the tiers, an
 `tools/bbb/scan.sh <label> "<asm switches>" "<C switches>" <pads...>` runs Dhrystone and the BASIC sieve over several code layouts (timings move 5-10% with alignment);
 `bbb_chain` measures first-run latency; `bbb_irq` the cost of a timer tick; `tools/study/tiersim.py` is a trace-driven model of the promotion policy. The costs behind the
 table above are in [CORTEX_A8.md](Cortex-A8-Costs).
-
-
----
-*This page is generated from [`docs/design/TIERING.md`](https://github.com/nonarkitten/m68k/blob/main/docs/design/TIERING.md); edit it there.*

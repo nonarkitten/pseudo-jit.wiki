@@ -40,7 +40,3 @@ No stock Amiga exercises bus arbitration (the IDE of the A600 and A1200 is polle
 is an XT-style DMA controller: a second board, or a set of pins driven from a PRU, that asserts BRn, waits for BGn, asserts BGACKn, drives the bus with an address and data burst
 into chip RAM, and releases. Run against the bus test (`tests/buffee/buffee_bus.c`) and watched on a logic analyser: BGn is asserted only while ASn is high, it is negated after
 BGACKn falls, Buffee's outputs are high impedance during the burst, and no data are wrong afterwards.
-
-
----
-*This page is generated from [`docs/buffee/BUS_ARBITRATION.md`](https://github.com/nonarkitten/m68k/blob/main/docs/buffee/BUS_ARBITRATION.md); edit it there.*

@@ -158,7 +158,3 @@ Trace-driven models and measurements; [HISTORY.md](History) and the design docum
 | `audit/fetch_corpora.sh` | fetches the upstream sources to compare with (Emu68, Cyclone 68K, Castaway, libbbb, TI StarterWare, U-Boot, Menie's printf and xmodem, mpaland's printf) into `local/corpora/` and indexes them |
 | `audit/shingle.py` | the copy detector: `scan` compares 12-token shingles of the code (comments, layout and constant tables ignored) of a list of files, `blobs` does it for every source blob of the git history, `show` prints the shared text, and `phrases` compares the wording of the comments, which finds ports that changed the code's syntax (`blobs --phrases` does that for the whole history). How to read it: its docstring and [third-party.md](Third-Party-Material) |
 | `audit/refs.py` | the reference check: every Markdown link, every path inside the repository and every Markdown file name that a document, a comment or a script mentions must exist (`docs/HISTORY.md`, which names the paths of earlier days, is left out; git-ignored files count as existing); `python3 tools/audit/refs.py` exits 1 when something is reported |
-
-
----
-*This page is generated from [`docs/tools.md`](https://github.com/nonarkitten/m68k/blob/main/docs/tools.md); edit it there.*

@@ -90,7 +90,3 @@ at every turnover and flush. Callees are not inlined: that would duplicate share
 
 `pjit/bcache.s` and `bcache.h` (the ring, tags and links; `tests/qemu/smoke_bcache.c` checks the invariant after every operation), `pjit/blk.s` and `blkstate.c` (the router, the
 translator, the stubs), `pjit/blksched.s` (the scheduler and register allocator), `tier.s` (the counters).
-
-
----
-*This page is generated from [`docs/design/BLOCK_RUNTIME.md`](https://github.com/nonarkitten/m68k/blob/main/docs/design/BLOCK_RUNTIME.md); edit it there.*

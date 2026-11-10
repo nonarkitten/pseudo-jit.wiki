@@ -1834,7 +1834,3 @@ pairs with both X states (`tests/qemu/smoke_bcd_exec.c`).
 
 **Regressions that tests were written for:** a move to a predecrement or postincrement A7 destination used the wrong register for A7; RESET reloaded SSP and PC from the vector table instead of falling through;
 the -(An) mode of the extend operations tested the wrong bit of the opcode; the slot cache's fill read ahead past an RTS into padding and decoded `0000` as `ORI.B #imm,D0`; `LEA d16(PC)` reconstructed the 68000 PC from the cache address.
-
-
----
-*This page is generated from [`docs/HISTORY.md`](https://github.com/nonarkitten/m68k/blob/main/docs/HISTORY.md); edit it there.*

@@ -47,7 +47,3 @@ Syntax, using `ReadArgs` (dos 2.0 and later): `buffee [STATUS] [CLOCK=<mhz>] [PA
 A flash slot "EXT" holds the extension-ROM image: a list of position-fixed modules linked for `$F01000` and up (`m68k-elf-gcc -m68000 -Os -nostdlib` with a linker script that
 puts the RomTags first), packed with a header and a CRC. The bootloader copies it into the lower half of the MapROM megabyte next to the Kickstart image. Module 0 is the memory tag;
 module 1 is `buffee` (`RTF_AFTERDOS`, whose init does `AddSegment`). The control page and the guest's view of it are the only new platform pieces; the program itself is ordinary 68000 C.
-
-
----
-*This page is generated from [`docs/buffee/BUFFEE_CLI.md`](https://github.com/nonarkitten/m68k/blob/main/docs/buffee/BUFFEE_CLI.md); edit it there.*

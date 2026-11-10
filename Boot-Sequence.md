@@ -49,7 +49,3 @@ The settings live in the board's EEPROM as one structure (`bootloader/inc/config
 | `post_enable_*`, `cpu_enable_icache`, `cpu_enable_dcache` | which self-tests run; whether the host's caches are on |
 
 Some fields of the structure are unused; they are kept so that stored settings stay valid (marked in the header).
-
-
----
-*This page is generated from [`docs/buffee/BOOT_SEQUENCE.md`](https://github.com/nonarkitten/m68k/blob/main/docs/buffee/BOOT_SEQUENCE.md); edit it there.*

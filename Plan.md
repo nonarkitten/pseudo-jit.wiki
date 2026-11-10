@@ -88,7 +88,3 @@ packaging); pace and tiers; clock (the pace governor's constant has to follow th
 
 * `tests/buffee/buffee_fried.c` is a copy of `golden/mcl68k_testsuite.c` with the board's memory map and start-up (about 40 lines differ), so the two can drift apart. One source with the
   board's parts selected by a macro would end that; the board build cannot be run here, so the change has to be proved by comparing the object code of the two builds before and after.
-
-
----
-*This page is generated from [`docs/PLAN.md`](https://github.com/nonarkitten/m68k/blob/main/docs/PLAN.md); edit it there.*

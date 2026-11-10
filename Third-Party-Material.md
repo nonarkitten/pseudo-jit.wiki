@@ -57,7 +57,3 @@ a release ([tools.md](Tools)).
 * A binary distribution (the Buffee bootloader and Kickstart bundle in `build/firmware/`) contains code under the BSD licence of Texas Instruments and the Apache licence of libbbb;
   both ask for their notices to accompany binaries. Ship `NOTICE` and `LICENSES/Apache-2.0.txt` with them.
 * Commercial use of anything under CC BY-NC-SA needs the author's written permission. The third-party files above are not restricted that way; see their own terms.
-
-
----
-*This page is generated from [`docs/third-party.md`](https://github.com/nonarkitten/m68k/blob/main/docs/third-party.md); edit it there.*
