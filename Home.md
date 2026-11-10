@@ -55,6 +55,9 @@ What you ***really*** want to know
 -- What it is made of and how to build it 
 *  [BeagleBone Black](BeagleBone) 
 -- Running images on the benchmarking host 
+
+## **TESTING**
+
 *  [Golden oracle](Golden-Oracle) 
 -- Ted Fried's 68000 core as a reference, and his test suite 
 

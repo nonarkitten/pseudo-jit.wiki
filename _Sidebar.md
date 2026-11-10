@@ -1,9 +1,11 @@
-**[Home](Home)**
+**[HOME](Home)**
+
+**INTRODUCTION**
 
 * [A Brief bit of Background](A-Brief-bit-of-Background)
 * [Buffee Benchmarks](Buffee-Benchmarks)
 
-**Use**
+**USING IT**
 
 * [Getting Started](Getting-Started)
 * [Building and Testing](Building-and-Testing)
@@ -12,7 +14,7 @@
 * [Tests](Tests)
 * [Third Party Material](Third-Party-Material)
 
-**How it works**
+**HOW PJIT WORKS**
 
 * [How PJIT Works](How-PJIT-Works)
 * [Tiered Execution](Tiered-Execution)
@@ -20,7 +22,7 @@
 * [Table Generator](Table-Generator)
 * [Cortex A8 Costs](Cortex-A8-Costs)
 
-**Buffee board**
+**THE BUFFEE BOARD**
 
 * [Bus Interface](Bus-Interface)
 * [Boot Sequence](Boot-Sequence)
@@ -30,11 +32,11 @@
 * [Bootloader](Bootloader)
 * [BeagleBone](BeagleBone)
 
-**Tests**
+**TESTING**
 
 * [Golden Oracle](Golden-Oracle)
 
-**Progress**
+**PROGRESS**
 
 * [History](History)
 * [Plan](Plan)
