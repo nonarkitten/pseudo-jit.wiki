@@ -8,6 +8,7 @@
 **USING IT**
 
 * [Getting Started](Getting-Started)
+* [Getting Started (JTAG Only)](Getting-Started-JTAG)
 * [Building and Testing](Building-and-Testing)
 * [Repository Map](Repository-Map)
 * [Tools](Tools)

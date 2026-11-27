@@ -17,6 +17,8 @@ What you ***really*** want to know
 
 * [Getting started](Getting-Started) 
 -- A virgin Buffee to a booting Amiga: cables, firmware, flash, settings, first boot, troubleshooting 
+* [Getting started (JTAG Only)](Getting-Started-JTAG) 
+-- A virgin Buffee to a booting Amiga using only a JTAG: cables, firmware, flash, settings, first boot, troubleshooting 
 *  [Building and testing](Building-and-Testing) 
 -- Prerequisites, every `make` target, variants and knobs, where output goes 
 *  [Repository map](Repository-Map) 
