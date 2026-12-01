@@ -1,5 +1,3 @@
-# What things cost on the Cortex-A8
-
 The code PJIT generates is shaped by what the Cortex-A8 (a 1 GHz, in-order, dual-issue ARM core) charges for each kind of instruction. This page is the reference for those costs
 and for the rules of thumb that follow. The numbers were measured on a BeagleBone Black with the core's cycle counter (`tests/bbb/bbb_micro.c` and the other `bbb_*` programs,
 [../building.md](Building-and-Testing)); the dated measurement notebook is in [../HISTORY.md](History).
