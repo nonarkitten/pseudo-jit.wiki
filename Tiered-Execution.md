@@ -1,5 +1,3 @@
-# Tiered execution: interpreter, slot cache, blocks
-
 PJIT runs guest code in three ways, from cheap-to-start to fast-to-run, and moves code from one to the next as it proves itself hot. All three are in one image. Cold code is
 interpreted straight from the tables, anything that runs gets translated into a "slot cache" the first time it is executed, and the few places that run thousands of times are
 promoted to optimised blocks. The point is that code which runs once is never paid for twice.
