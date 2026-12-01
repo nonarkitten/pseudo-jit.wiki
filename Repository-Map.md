@@ -1,5 +1,3 @@
-# Repository map
-
 Where everything is, and how the pieces fit. A tool-by-tool list is in [tools.md](Tools), a test-by-test list in [../tests/README.md](Tests), the build in
 [building.md](Building-and-Testing).
 
