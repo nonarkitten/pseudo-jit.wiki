@@ -1,5 +1,3 @@
-# Bus arbitration: how Buffee ought to share the bus
-
 On a real Amiga some expansion cards can take over the 68000's bus to move data themselves ("DMA masters": hard-disk controllers on Zorro II cards, for example). A 68000 gives the
 bus away on request and takes it back afterwards. The Buffee board ought to do the same, so that such cards work with it. This page says what the behaviour has to be; how it is
 built is left open. The problems that stand in the way are listed in [../PLAN.md](Plan).
