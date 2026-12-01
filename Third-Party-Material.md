@@ -1,5 +1,3 @@
-# Licence and third-party material
-
 The project's own work is licensed Creative Commons BY-NC-SA 4.0; a few files are someone else's and keep their own terms; nothing of Commodore's is distributed. This page lists them all. Nothing here is legal advice. It records what this repository contains that someone else wrote, with the terms **as their sources state them**, so that
 anyone passing the repository on can keep to them. The notices those terms ask to accompany copies are in [`NOTICE`](https://github.com/nonarkitten/m68k/blob/main/NOTICE).
 
