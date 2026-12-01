@@ -1,5 +1,3 @@
-# The generator: how the tables are made
-
 `make` runs two scripts from this directory (needs the virtual environment, `make venv`) and nothing else here:
 
 ```
