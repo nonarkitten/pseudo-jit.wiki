@@ -1,5 +1,3 @@
-# The tools
-
 Every script and program under [`tools/`](https://github.com/nonarkitten/m68k/tree/main/tools), grouped by what it is for, one line each. Python tools run from the
 repository root with the virtual environment (`make venv`; `make` itself calls `.venv/bin/python`). Most write to or read from
 `build/<variant>/` ([building.md](Building-and-Testing)); `PJIT_BUILD=build/<variant>` selects another variant when you run one by hand.
