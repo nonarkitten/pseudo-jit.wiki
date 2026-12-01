@@ -1,5 +1,3 @@
-# Memory map and bundles
-
 The Buffee board has 512 MB of DDR3, at physical addresses `0x80000000-0x9FFFFFFF`. The top of it holds everything PJIT needs and is out of the guest's reach; the rest is the guest's
 RAM. This page shows the layout, what the guest sees, and how the PJIT image gets into place.
 
