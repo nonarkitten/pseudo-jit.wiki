@@ -1,5 +1,3 @@
-# How PJIT works
-
 PJIT runs Motorola 68000 programs on an ARM Cortex-A8. Instead of working out what each instruction means every time it runs, it looks the answer up in tables of ready-made
 ARM code that were generated once, on a developer's computer. Code that runs often is copied out of those tables into a straight line, so the processor can run it at nearly
 the speed of native code. This page explains the idea and the machine model; the three ways of running code are in [TIERING.md](Tiered-Execution).
