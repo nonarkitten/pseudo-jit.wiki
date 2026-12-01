@@ -1,14 +1,9 @@
-# Bring-up over JTAG
-
-This installs or updates the firmware of a Buffee board through its JTAG pads alone, with a J-Link (or another adapter OpenOCD supports) and one
-command. It works on a board that has never been programmed, on one whose flash is damaged, and on one that runs an older firmware. The serial
-cable is not needed for anything here; [getting-started.md](getting-started.md) is the same job over the serial port, with the menus.
+This installs or updates the firmware of a Buffee board through its JTAG pads alone, with a J-Link (or another adapter OpenOCD supports) and one command. It works on a board that has never been programmed, on one whose flash is damaged, and on one that runs an older firmware. The serial cable is not needed for anything here; [getting-started.md](getting-started.md) is the same job over the serial port, with the menus.
 
 ## What you need
 
 * the Buffee board in the Amiga's CPU socket; the Amiga powers it, so the Amiga is switched on throughout;
-* a **J-Link** and a **Tag-Connect TC2050** cable on the board's JTAG pads (with the adapter that fits the J-Link's 20-pin socket; the pads carry
-  the standard ARM 10-pin layout, drawn in the [bootloader's README](https://github.com/nonarkitten/m68k/blob/main/bootloader/README.md));
+* a **J-Link** and a **Tag-Connect TC2050** cable on the board's JTAG pads (with the adapter that fits the J-Link's 20-pin socket; the pads carry the standard ARM 10-pin layout, drawn in the [bootloader's README](https://github.com/nonarkitten/m68k/blob/main/bootloader/README.md));
 * **Python 3** and **OpenOCD 0.12** or later:
 
 | system | how |
@@ -17,8 +12,7 @@ cable is not needed for anything here; [getting-started.md](getting-started.md) 
 | Debian, Ubuntu, Raspberry Pi OS | `sudo apt install python3 openocd` |
 | Windows | Python from python.org; OpenOCD from the xPack builds (put its `bin` folder on the PATH). OpenOCD reaches the J-Link through libusb: give the J-Link the WinUSB driver once, with Zadig or SEGGER's J-Link Configurator. |
 
-* the **firmware**: `buffee-firmware.zip` from a release (or `make firmware-zip` in the repository). It holds `buffee_jtag.py`, `bootloader.bin` and
-  `buffee_boot.lzt` (keep the three in one folder), the `buffee` floppy `buffee.adf`, this page and the serial one.
+* the **firmware**: `buffee-firmware.zip` from a release (or `make firmware-zip` in the repository). It holds `buffee_jtag.py`, `bootloader.bin` and `buffee_boot.lzt` (keep the three in one folder), the `buffee` floppy `buffee.adf`, this page and the serial one.
 
 ## Install
 
