@@ -1,5 +1,3 @@
-# Building and testing
-
 One Makefile builds everything. `make help` prints the targets; this page explains them. The pieces of the
 build live in [`mk/`](https://github.com/nonarkitten/m68k/tree/main/mk): `pjit.mk` (the translator's sources and flags), `gen.mk` (the table generator and its
 checks), `qemu.mk` (tests under QEMU, golden/), `board.mk` (BeagleBone, Buffee, bootloader, firmware).
