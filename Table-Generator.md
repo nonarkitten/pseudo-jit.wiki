@@ -3,7 +3,7 @@
 ```
 tools/gen/maketables.py  > build/<variant>/gen/tables.s    interpreter + slot cache tables (DT, OT, DRSR, ...)
 tools/gen/btables.py     > build/<variant>/gen/btables.s   block translator tables (per-opcode leader + body, kind, flag info)
-```
+
 
 Everything in `tools/gen/` (this directory, not `check/`) is what those two need. Tests are in `check/`, measurement and modelling studies in
 [`../study/`](https://github.com/nonarkitten/m68k/tree/main/tools/study), the data files the generator reads in [`../data/`](https://github.com/nonarkitten/m68k/tree/main/tools/data). The generated assembly is readable: mnemonics with the 68K instruction as a
@@ -25,14 +25,14 @@ btables.py      the same sequences for the block translator: split into leader +
                    fwd.py / constfold.py / regalloc.py / schedtab.py: the block optimisers the asm translator mirrors)
 listing.py      human-readable dump of every opcode's sequence (make listing)
 paths.py        where the build puts files (PJIT_BUILD, set by make)
-```
+
 
 ### The emitters (`emitters/`)
 
 `gen.Gen` is these mixins plus the dispatcher. A method named `emit_<NAME>` is an emitter that `optab_rows.py` names; the others are helpers shared inside a group.
 
 | module | holds |
-|---|---|
+
 | `ea.py` | effective-address load and store (Dn, An, (An), (An)+, -(An), d(An), d(An,Xn), abs, PC-relative, immediate), the D registers (`dload` / `dstore`, D0 is pinned in r4) |
 | `alu.py` | the X flag, the ALU core with its flag fix-ups, MOVE / MOVEA / MOVEQ and the ADD / SUB / AND / OR / EOR / CMP families (Dn, An and immediate forms) |
 | `shift.py` | ASL / ASR / LSL / LSR / ROL / ROR / ROXL / ROXR by immediate, register and in memory |
@@ -59,7 +59,7 @@ The environment switches the Makefile passes (`PJIT_PIN_D0`, `PJIT_X_LAZY`, `PJI
 make check-gen          check-asm (GNU as re-derives every word from the text) + check_rules + sim_test + trap_test
 make test               the QEMU smoke tests
 tools/gen/check/*.py    the rest, run by hand: flagmeta + dce_test (dead-flag elimination), fold_test, alloc_test, rox_test, known_test, block_test, audit
-```
+
 
 `check/sim_test.py` runs every family it models under Unicorn against the 68000 oracle (`golden/mcl68k.c`, via `check/oracle1.c`) and an independent
 model (`check/model68k.py`). `PJIT_STATS=1 tools/gen/maketables.py` prints the DRSR size per family.
@@ -67,8 +67,9 @@ model (`check/model68k.py`). `PJIT_STATS=1 tools/gen/maketables.py` prints the D
 ## Directory map
 
 | directory | contents |
-|---|---|
+
 | `tools/gen/` | the generator proper (above) + `known.py` / `a7.py` (static stack analysis the block assembler uses) + `sched_asm.py` (runs the asm scheduler under Unicorn) |
 | `tools/gen/emitters/` | the instruction emitters |
 | `tools/gen/check/` | tests: `sim.py` (Unicorn harness), `sim_test.py`, `trap_test.py`, `rox_test.py`, `dce_test.py`, `fold_test.py`, `alloc_test.py`, `known_test.py`, `sched_test.py`, `block_test.py`, `check_rules.py`, `audit.py`, `flagmeta.py`, `model68k.py`, `oracle1.c` |
 | `tools/study/` | trace-driven models and measurements ([../../docs/tools.md](Tools)) |
+

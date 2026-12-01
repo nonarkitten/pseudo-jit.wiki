@@ -13,7 +13,7 @@ generator in [`tools/gen`](Table-Generator) and linked into PJIT as static table
 for hot code it puts the picked entries next to each other. The guest's registers stay in ARM registers, so most 68000 instructions become two to five ARM instructions.
 
 > A real generated sequence (`make listing` writes all of them), the 68000 instruction `ADD.L D1,D0`:
->
+
 > ```
 > ldr   r1, [r5, #-0x3c]   ; D1, read from the guest state just below the table
 > adds  r4, r4, r1         ; D0 is r4; the flags N Z V C are the ARM's own
@@ -27,7 +27,7 @@ for hot code it puts the picked entries next to each other. The guest's register
 While guest code runs, the ARM registers hold the 68000's state like this:
 
 | ARM | holds | notes |
-|---|---|---|
+
 | r0-r3 | scratch | r1 and r2 carry the source and destination extension value (an immediate, an address, or a displacement plus index) |
 | r4 | D0 | pinned in a register; the other data registers live in memory |
 | r5 | the dispatch table | the guest state (`cpu_t`) sits just below it, so every field is a short negative offset from r5; D1-D7 are big-endian words there |
@@ -47,7 +47,7 @@ While guest code runs, the ARM registers hold the 68000's state like this:
 Everything lives in one static block (`pjit_arena`, [`pjit/pjit.h`](https://github.com/nonarkitten/m68k/blob/main/pjit/pjit.h)):
 
 | table | one entry per | holds |
-|---|---|---|
+
 | dispatch table (DT) | opcode word (16 bytes) | the ARM code of a short instruction, or the first words of a long one and a branch to its shared routine |
 | shared routines (DRSR) | distinct body | the bodies that several opcodes share, such as the long parts of ADDX or DIV |
 | offset table (OT) | opcode word | where the shared routine is, and how many extension words the opcode has |
@@ -55,7 +55,7 @@ Everything lives in one static block (`pjit_arena`, [`pjit/pjit.h`](https://gith
 | MOVEM and inline tables | register mask / opcode | specialised sequences for pushing and popping registers; whether a body can be copied into a slot |
 
 An instruction can have extension words (an immediate, a displacement, an index register). The translated code first computes them into r1 and r2, then runs the opcode's own
-sequence.
+
 
 ## Interrupts and exceptions
 
@@ -76,3 +76,4 @@ generated tables under QEMU (`make test`); and by running his opcode test suite 
 
 PJIT emulates the 68000 only. The 68010 and later (`Bcc.L`, `LINK.L`, `RTD`, bit fields, scaled indexing, the FPU, the MMU) are not emulated, and instructions in those encodings are
 treated as illegal. Cycle-exact timing is not a goal; on the Buffee board code that runs from the Amiga's chip RAM can be paced to the speed of a 68000 ([buffee/BUS_INTERFACE.md](Bus-Interface)).
+

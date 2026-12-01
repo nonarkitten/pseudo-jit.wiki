@@ -25,11 +25,14 @@ guest code running from the board's own DRAM during the transfer, which a real C
   has to be longer than the longest transfer a master can make.
 * **Come back cleanly.** After BGACKn goes away the next cycle must begin on the same clock phase as any other, and Buffee's outputs must be driven again before it starts.
 * **Keep the clocks running.** The E clock and the 6800-cycle handling (VMA, VPA) continue while the master owns the bus.
+* **Let go while halted, too.** A 68000 that another device holds in HALT (or in RESET, which comes with HALT) floats the same lines; the gate that serves BGACKn serves HALT.
 
 ## How the pieces could be arranged
 
 Detecting BRn and BGACKn and driving BGn is a small job, and two places could do it: the ARM, with a GPIO interrupt, or logic in the GreenPAK and a PRU. Gating the outputs belongs in
-hardware (the GreenPAK and the level-shifter enables), because an ARM store that is already in flight cannot be recalled in software. The two jobs, the protocol and the gate, can be
+hardware (the GreenPAK and the level-shifter enables), because an ARM store that is already in flight cannot be recalled in software. Where the level shifters are bus switches
+that are always on, as on the current boards, the ARM's pads can be the gate: a switch whose ARM side is an input drives nothing, so the GPMC's pads muxed to GPIO inputs float
+the address and data lines, once the last access has completed and before BGn is asserted. The two jobs, the protocol and the gate, can be
 solved independently. The bus interface they would plug into is described in [BUS_INTERFACE.md](Bus-Interface).
 
 ## Testing it
@@ -38,3 +41,4 @@ No stock Amiga exercises bus arbitration (the IDE of the A600 and A1200 is polle
 is an XT-style DMA controller: a second board, or a set of pins driven from a PRU, that asserts BRn, waits for BGn, asserts BGACKn, drives the bus with an address and data burst
 into chip RAM, and releases. Run against the bus test (`tests/buffee/buffee_bus.c`) and watched on a logic analyser: BGn is asserted only while ASn is high, it is negated after
 BGACKn falls, Buffee's outputs are high impedance during the burst, and no data are wrong afterwards.
+

@@ -1,5 +1,3 @@
-# BeagleBone Black (AM335x, Cortex-A8) — the benchmarking host
-
 The BeagleBone Black has the same core as Buffee's OSD335x (Cortex-A8, 1 GHz), so it is where cycle counts are measured: QEMU says nothing about
 timing. The translator runs on it from U-Boot; the Cortex-A8 instruction set is also exercised on QEMU's core model
 (`make a8-test`). What the core costs, as measured with it, is in [docs/design/CORTEX_A8.md](Cortex-A8-Costs).
@@ -45,7 +43,6 @@ From a U-Boot prompt: `md.b 0x87F00020 0x400` to look at it, or save it: `fatwri
 `tftpput 0x87F00000 0x10000 pjit.log` (network). Read the header's state first. It survives the watchdog reset, so the *next*
 boot's script can save a hung run's log before it does anything else.
 
-
 ## Running an image
 
 The BeagleBone runs the Debian image from beagleboard.org on its SD card; the FAT partition (`mmcblk0p1`, `/boot/firmware` under Linux) is readable from U-Boot.
@@ -65,3 +62,4 @@ build it on the board with gcc.
 * The L2 cache is left as U-Boot configured it (ACTLR is printed at boot); enabling it here (ACTLR bit 1) is a one-line change once confirmed.
 * The benchmarks time the program with the PMU cycle counter; the 68K Dhrystone also reads DMTIMER1_1MS (24 MHz), which `bbb_init` turns on.
 * Timings move 5-10% with code alignment: compare builds over several layouts (`tools/bbb/scan.sh`).
+ 

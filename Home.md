@@ -1,26 +1,16 @@
-# PJIT and Buffee: documentation
-
-PJIT translates 68000 code to ARM at run time; Buffee is the board that lets it run an Amiga. This is the contents page. New here? Read the [top-level README](https://github.com/nonarkitten/m68k/blob/main/README.md), then
-[Getting started](Getting-Started) if you hold a board, or [Building and testing](Building-and-Testing) if you want to work on the translator.
-
-Each page is about one topic and starts with a summary. Pages describe how things are, or how an unbuilt feature ought to work. The only pages that describe progress are
-[HISTORY](History) (what has been done) and [PLAN](Plan) (what is still to do).
-
 ## **INTRODUCTION**
 
 * [A Brief bit of Background](A-Brief-bit-of-Background)
 Short history of threading and the principles behind PJIT
-* [Buffee Benchmarks](Buffee-Benchmarks)
-What you ***really*** want to know
 
 ## **USING IT**
 
-* [Getting started](Getting-Started) 
--- A virgin Buffee to a booting Amiga: cables, firmware, flash, settings, first boot, troubleshooting 
-* [Getting started (JTAG Only)](Getting-Started-JTAG) 
--- A virgin Buffee to a booting Amiga using only a JTAG: cables, firmware, flash, settings, first boot, troubleshooting 
 *  [Building and testing](Building-and-Testing) 
 -- Prerequisites, every `make` target, variants and knobs, where output goes 
+* [Bring-up over UART](Bring-up-over-UART) 
+-- A virgin Buffee to a booting Amiga: cables, firmware, flash, settings, first boot, troubleshooting 
+* [Bring-up over JTAG](Bring-up-over-JTAG) 
+-- A virgin Buffee to a booting Amiga using only a JTAG: cables, firmware, flash, settings, first boot, troubleshooting 
 *  [Repository map](Repository-Map) 
 -- What each directory holds, how an instruction becomes ARM code, "where do I find ..." 
 *  [Tools](Tools) 

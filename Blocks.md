@@ -56,18 +56,22 @@ at every turnover and flush. Callees are not inlined: that would duplicate share
 
 * **Interrupts** are the latch described in [TIERING.md](Tiered-Execution). A chained loop reaches the router within one iteration because the latch also unlinks the registered
   backward stubs (up to 128); the router then delivers the 68000 interrupt. Polling a flag in every backward stub would cost 12-14% on tight programs, so the latch does the work
-  instead and the steady state pays nothing.
+  instead and the steady state pays nothing. When the registry is full, the router undoes every registered link before it links a new loop: each of the others links
+  again on its next exit to the router, while an unlinked back edge would enter the router on every iteration.
 * **Instructions that can trap** do not change anything before they are sure: explicit traps (`TRAP`, `TRAPV`, `ILLEGAL`, line A/F, `RESET`, `STOP`, `RTE`, privileged
   instructions, writes to SR) end the block in front of them and leave to the interpreter for that one instruction; data-dependent ones (`DIVU`/`DIVS` by zero, `CHK`) test first with a flag-free
   test and leave to the interpreter on failure. State at the exit is the state before the instruction, so the interpreter takes the exception precisely. Blocks therefore need no
   table that maps host addresses back to guest PCs.
 * **Address errors** on misaligned data accesses are not reproduced inside blocks (the Cortex-A8 performs unaligned loads and stores silently); an odd jump target is still caught by the router.
+* **A double fault** halts, as a 68000 does: when a bus or address error's own vector holds an odd address, `pjit_run()` returns `PJIT_VEC_HALT` with that address
+  and the vector, the registers as they were and nothing pushed. On the board the payload reports it and waits for the Amiga's reset (or ESC x3, the menu). Any other
+  exception whose vector is odd gets its frame and then an address error at that address, as on a 68000.
 * **Self-modifying code** flushes everything: the platform asks for a flush and the router performs it at its next entry, so the guest is never under a flush.
 
 ## Parameters and bounds
 
 | item | value |
-|---|---|
+
 | ring and segments | runtime parameters; 256 KB in 8 segments of 32 KB by default |
 | source cap / host cap | 256 guest bytes / half a segment, at most 8 KB of ARM |
 | link list per segment | `max(256, segment / 16)` bytes, one record per stub |
@@ -76,7 +80,7 @@ at every turnover and flush. Callees are not inlined: that would duplicate share
 | interior entry points | not supported: each entry address gets its own block (duplication measured at 1.2-1.5 times) |
 
 | step | worst case |
-|---|---|
+
 | translating a block | proportional to the source cap, with a fixed cost per instruction |
 | router hit | about 14 instructions, no loops |
 | a link | one word written, one cache line cleaned and invalidated |
@@ -88,3 +92,4 @@ at every turnover and flush. Callees are not inlined: that would duplicate share
 
 `pjit/bcache.s` and `bcache.h` (the ring, tags and links; `tests/qemu/smoke_bcache.c` checks the invariant after every operation), `pjit/blk.s` and `blkstate.c` (the router, the
 translator, the stubs), `pjit/blksched.s` (the scheduler and register allocator), `tier.s` (the counters).
+

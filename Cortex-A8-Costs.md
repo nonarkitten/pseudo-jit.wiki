@@ -7,7 +7,7 @@ and for the rules of thumb that follow. The numbers were measured on a BeagleBon
 Cycles per body in a tight loop, caches on, the same in little- and big-endian mode:
 
 | operation | cycles | note |
-|---|---|---|
+
 | dependent ALU instruction | 1 | |
 | `mrs rX, apsr` | about 9 | serialises the pipeline: avoid reading the flags as a value |
 | `msr apsr_nzcvq, rX` | about 1 | writing them is cheap |
@@ -49,7 +49,7 @@ An optional build (`X_LAZY=1`) does not save X in instructions whose X nobody re
 * Subtraction is computed as `~(~a + b)` (`mvn`, `adds`, `mvns`) so that the carry and overflow come out as the 68000's with no fix-up.
 * In blocks, a compare followed by a conditional branch is generated in the natural polarity, so the branch needs no flag conversion.
 * Fewer instructions beat clever ones: a call and return around a one-instruction body costs more than the body, so short bodies are copied into the slot (the inline table).
-* Small loops, above all the byte-copy idiom (`MOVE.B (A1)+,(A0)+` followed by `DBF` or `BNE`), are compacted or replaced by a native ARM loop when a slot is filled (`compact_try`, `fill_fuse_try`).
+* Small loops, above all the byte-copy idiom (`MOVE.B (A1)+,(A0)+` followed by `DBF` or `BNE`), are compacted when a slot is filled (`compact_try`): the loop's instructions are copied back to back, the shared bodies they call inlined.
 * The Cortex-A8 has no hardware divide: division is a helper routine, and the code is checked against a model of the core without `udiv`/`sdiv` (`make a8-test`), because QEMU's
   newer cores would accept instructions the real chip cannot execute.
 * Unaligned `ldr`/`str` work silently on the A8 (QEMU faults on them), so generated code does not reproduce address errors for misaligned data.
@@ -61,7 +61,8 @@ table per opcode; `tools/study/profile_cost.py` weights it by a program's histog
 
 ## What the benchmarks give
 
-The headline figures are in the [README](https://github.com/nonarkitten/m68k/blob/main/README.md). The same images produce the finer ones: `bbb_claimcost` (a line claim, warm: about 4,100 cycles to store 1,024 words,
+The headline figures are in the [README](https://github.com/nonarkitten/m68k/blob/main/README.md). The same images produce the finer ones: `bbb_claimcost` (writing and flushing 4 KB of slots, warm: about 4,100 cycles to store 1,024 words,
 3,300 to clean 64 lines, 4,900 to invalidate the instruction cache for them), `bbb_window` (an interrupt window `cpsie; cpsid` costs 20 cycles a pass, a flag poll 3),
 `bbb_cadence` (a repeated loop takes the same number of cycles every time, within a layout; between layouts it moves by about 10%) and `bbb_wcet` (the best and worst latency of
 single instructions). They run on a BeagleBone Black or, with `make ONBUFFEE=1`, on a Buffee board ([tests/README.md](Tests)).
+

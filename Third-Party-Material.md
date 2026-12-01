@@ -14,7 +14,7 @@ The licence applies to what the Buffee Project wrote. The material below is not 
 ## In the repository, under their own terms
 
 | what | where | origin | terms |
-|---|---|---|---|
+
 | MC68000 portable C interpreter, MC68000 opcode test suite and the image built from it | `golden/mcl68k.c`, `golden/mcl68k_testsuite.c`, `golden/mcl68k_test_image.h` | Ted Fried, MicroCore Labs (MCL68, MicroCoreLabs/Projects) | MIT; the text is in the header of `golden/mcl68k.c` and stays with every copy |
 | CP15 and cache routines, start-up code, linker script | `platform/cp15.S`, `platform/cp15.h`, `bootloader/hal/cp15.s`, `bootloader/inc/cp15.h`, `bootloader/clib/init.s`, `bootloader/linker.lds` | Texas Instruments StarterWare | BSD 3-clause (in each file) |
 | TPS65217 PMIC access; DDR3 / EMIF set-up | `bootloader/hal/power.c` (from `examples/beaglebone/demo/pmic.c`), `bootloader/hal/ddr_emif.c` (from `bootloader/src/armv7a/am335x/bl_platform.c`), both modified | Texas Instruments StarterWare | BSD 3-clause (notice in each file's header) |
@@ -55,3 +55,4 @@ a release ([tools.md](Tools)).
 * A binary distribution (the Buffee bootloader and Kickstart bundle in `build/firmware/`) contains code under the BSD licence of Texas Instruments and the Apache licence of libbbb;
   both ask for their notices to accompany binaries. Ship `NOTICE` and `LICENSES/Apache-2.0.txt` with them.
 * Commercial use of anything under CC BY-NC-SA needs the author's written permission. The third-party files above are not restricted that way; see their own terms.
+

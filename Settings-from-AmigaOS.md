@@ -20,7 +20,7 @@ buffee PACE=0                     interpreted code at full speed, now
 buffee CLOCK=600 SAVE             the ARM at 600 MHz, now and at every boot
 buffee L2=OFF                     the ARM's level-2 cache off, now
 buffee HELP                       everything it takes
-```
+
 
 Several can go on one line. A change of what the board boots with (the images, MapROM, the fast RAM, the bus clock, the self-test, the boot report, the core voltage) takes
 effect at the next boot, and the board reboots after it unless `NOREBOOT` is given. A change of what runs now (pace, clock, caches) takes effect at once and lasts until
@@ -77,3 +77,4 @@ waits until the first has finished.
 
 `make amiga-test` runs the command, and the resident tag's init followed by the command it added, on the golden 68000 core (`golden/mcl68k.c`) with a small simulation of exec and dos, and serves its requests with the payload's
 `control.c` and the bootloader's store and settings code against a simulated flash and EEPROM ([`tests/amiga/`](https://github.com/nonarkitten/m68k/tree/main/tests/amiga)).
+

@@ -3,13 +3,12 @@
 **INTRODUCTION**
 
 * [A Brief bit of Background](A-Brief-bit-of-Background)
-* [Buffee Benchmarks](Buffee-Benchmarks)
 
 **USING IT**
 
-* [Getting Started](Getting-Started)
-* [Getting Started (JTAG Only)](Getting-Started-JTAG)
 * [Building and Testing](Building-and-Testing)
+* [Bring up over UART](Bring-up-over-UART)
+* [Bring up over JTAG](Bring-up-over-JTAG)
 * [Repository Map](Repository-Map)
 * [Tools](Tools)
 * [Tests](Tests)
@@ -36,8 +35,3 @@
 **TESTING**
 
 * [Golden Oracle](Golden-Oracle)
-
-**PROGRESS**
-
-* [History](History)
-* [Plan](Plan)
