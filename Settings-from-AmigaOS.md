@@ -1,5 +1,3 @@
-# The `buffee` command: the board from AmigaOS
-
 `buffee` is a Shell command that shows the board's state and changes it from the Amiga: the settings the bootloader uses, the ARM's clock, the pace governor and the caches
 while PJIT runs, and the PJIT bundle and Kickstart image in the board's flash. On Kickstart 3.0 and later it is **resident**: PJIT carries it, and any Shell runs it without a
 disk. It also comes on a bootable floppy, `buffee.adf` (`make adf`), with the PJIT bundle of the same firmware, which is the way on Kickstart 1.2 to 2.x. Either way the
