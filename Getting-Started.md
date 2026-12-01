@@ -1,5 +1,3 @@
-# Getting started: a virgin Buffee
-
 This takes a Buffee board that has never been programmed to the point where the Amiga it sits in boots its own Kickstart through PJIT. It assumes a Buffee in the 68000 socket of an Amiga 500+ (PAL) and a Mac or Linux machine for the cables. The result survives power cycles: bootloader, PJIT, a copy of your Kickstart and the settings all
 live in the board's SPI flash and EEPROM.
 
