@@ -1,5 +1,3 @@
-# Blocks: the optimised tier
-
 A block is a stretch of guest code that PJIT translates as a whole and optimises, instead of one instruction at a time. Blocks are kept in a ring of code that is recycled a segment
 at a time, and they jump directly from one to the next once the jump has been taken. Code only becomes a block when it has proved hot ([TIERING.md](Tiered-Execution)); this page describes what a block is and how the ring works.
 
