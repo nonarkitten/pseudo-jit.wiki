@@ -1,5 +1,3 @@
-# Tests
-
 Three families, by where they run. Every test is a bare-metal program built from the translator's own objects;
 its source file starts with a comment that says what it checks. Build output goes to `build/<variant>/` (see
 [../docs/building.md](Building-and-Testing)).
