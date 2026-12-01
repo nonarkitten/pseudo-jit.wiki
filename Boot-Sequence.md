@@ -1,5 +1,3 @@
-# How the board boots
-
 From power-on to Kickstart takes about 0.4 seconds. The AM335x's boot ROM loads the Buffee **bootloader** from the SPI flash into on-chip RAM; the bootloader brings up the hardware,
 copies the Amiga's ROM into DRAM (MapROM), unpacks the **PJIT bundle** from the flash, and starts it. PJIT then runs the Amiga's own Kickstart. This page describes the steps, the
 flash layout and the settings that control them.
