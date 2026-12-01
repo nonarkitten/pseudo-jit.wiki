@@ -1,5 +1,3 @@
-# The Amiga bus interface
-
 The Buffee board sits in the Amiga's 68000 socket and has to behave, from the chipset's point of view, like a 68000. It does that with three small pieces of hardware working
 together: the ARM's memory controller (the GPMC), a programmable logic chip (a GreenPAK), and one of the ARM's two real-time co-processors (a PRU). This page explains who does
 what, what a bus cycle looks like, and what it costs.
