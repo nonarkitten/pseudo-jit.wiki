@@ -20,7 +20,7 @@ buffee PACE=0                     interpreted code at full speed, now
 buffee CLOCK=600 SAVE             the ARM at 600 MHz, now and at every boot
 buffee L2=OFF                     the ARM's level-2 cache off, now
 buffee HELP                       everything it takes
-
+```
 
 Several can go on one line. A change of what the board boots with (the images, MapROM, the fast RAM, the bus clock, the self-test, the boot report, the core voltage) takes
 effect at the next boot, and the board reboots after it unless `NOREBOOT` is given. A change of what runs now (pace, clock, caches) takes effect at once and lasts until
