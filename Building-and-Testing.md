@@ -5,7 +5,7 @@ checks), `qemu.mk` (tests under QEMU, golden/), `board.mk` (BeagleBone, Buffee, 
 ## What you need
 
 | tool | needed for | install |
-
+|-|-|-|
 | GNU make 3.81 or newer | everything (macOS's own is fine) | — |
 | `arm-none-eabi-gcc` (GCC 12 or newer) | every target | `brew install arm-none-eabi-gcc` · `apt install gcc-arm-none-eabi` |
 | Python 3.9+ with `venv` | the table generator and all `tools/` | `make venv` (installs `requirements.txt` into `.venv`) |
@@ -20,7 +20,7 @@ checks), `qemu.mk` (tests under QEMU, golden/), `board.mk` (BeagleBone, Buffee, 
 ## Targets
 
 | target | does |
-
+|-|-|
 | `make test` | generates the tables, builds the 58 tests of `tests/qemu/` and runs them under QEMU; exits non-zero if any fails |
 | `make check-gen` | the generator's own checks: GNU `as` re-derives every word from the text (`check-asm`), the hard rules on all 131,072 sequences, every modelled family under Unicorn against the 68000 oracle (332,076 of 332,096 cases agree; the 20 are documented oracle limits), the trap decisions |
 | `make golden` | Ted Fried's MC68000 test suite through the interpreter and through the cache |
@@ -45,7 +45,7 @@ runtime (`BLK`, `TIER`, `TIER_T`, `BLK_*`) need a variant of their own, so build
 make VARIANT=lazy X_LAZY=1 test                 # build/lazy/
 make VARIANT=blocks BLK=1 bbb-bbb_dhrystone     # the block runtime alone
 make VARIANT=t16 TIER_T=16 bbb-bbb_dhrystone    # promotion threshold 16
-
+```
 
 Compiler and assembler flags are tracked: change `BLK_CEXTRA`, `BBB_ASEXTRA` or `EXTRA_CFLAGS` and the objects
 that depend on them are rebuilt (a hidden stamp file per object family), and headers are tracked (`-MMD`). Timings on the
@@ -53,7 +53,7 @@ Cortex-A8 move 5–10% with code alignment, so judge a change over several layou
 set of padded variants and runs them on a BeagleBone.
 
 | knob | default | meaning |
-
+|-|-|-|
 | `VARIANT` | `default` | name of the output directory under `build/` |
 | `PIN_D0` | 1 | D0 lives in r4 in every tier (0: r4 is a second link register) |
 | `X_LAZY` | 0 | pure X producers do not save X (faster, inexact) |
@@ -77,7 +77,7 @@ build/<variant>/buffee/    <test>.lzt                                        bun
 build/<variant>/a8/        the A8-model test ELFs
 build/bootloader/<BL>/     bootloader.bin, .elf, .map, .asm, .sz                    the bootloader
 build/firmware/            bootloader.bin, buffee_boot.lzt                         what `make firmware` hands you
-
+```
 
 ## Common jobs
 
